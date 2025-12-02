@@ -1,0 +1,293 @@
+/* Floating Progress Button */
+.progressButton {
+    position: fixed;
+    bottom: 100px;
+    right: 2rem;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progressButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+}
+
+.progressRing {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.progressCircle {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progressPercent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 10, 20, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Modal */
+.modal {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1e3a5f 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.2);
+    max-width: 600px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    color: #00f3ff;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.closeButton {
+    background: transparent;
+    border: none;
+    color: #00f3ff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeButton:hover {
+    transform: rotate(90deg);
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 2rem 1.5rem;
+    background: rgba(0, 243, 255, 0.05);
+}
+
+.statItem {
+    text-align: center;
+}
+
+.statNumber {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00f3ff;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.statLabel {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.5rem;
+}
+
+.statDivider {
+    width: 1px;
+    background: rgba(0, 243, 255, 0.2);
+}
+
+/* Module List */
+.moduleList {
+    padding: 1.5rem;
+}
+
+.moduleItem {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+.moduleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.moduleName {
+    font-weight: bold;
+    color: #00f3ff;
+    font-size: 1rem;
+}
+
+.moduleProgress {
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+.progressBar {
+    height: 8px;
+    background: rgba(0, 243, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #00f3ff 0%, #667eea 100%);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Chapter List */
+.chapterList {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.chapterCheckbox {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid rgba(0, 243, 255, 0.3);
+    background: rgba(0, 0, 0, 0.3);
+    color: #a0aec0;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chapterCheckbox:hover {
+    border-color: #00f3ff;
+    background: rgba(0, 243, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.chapterCheckbox.completed {
+    background: linear-gradient(135deg, #00f3ff 0%, #667eea 100%);
+    border-color: #00f3ff;
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* Footer */
+.footer {
+    padding: 1.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.footerText {
+    color: #a0aec0;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .progressButton {
+        bottom: 80px;
+        right: 1rem;
+        width: 60px;
+        height: 60px;
+    }
+
+    .progressRing {
+        width: 50px;
+        height: 50px;
+    }
+
+    .progressPercent {
+        font-size: 0.8rem;
+    }
+
+    .modal {
+        width: 95%;
+    }
+
+    .title {
+        font-size: 1.2rem;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .statDivider {
+        display: none;
+    }
+}

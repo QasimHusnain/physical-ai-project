@@ -1,0 +1,213 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chatWindow {
+    width: 100%;
+    max-width: 450px;
+    height: 80vh;
+    background: #0d1b2a;
+    /* Dark background */
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.3);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background: #1e3a5f;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.headerInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #00f3ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.botName {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.status {
+    font-size: 0.8rem;
+    color: #00f3ff;
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Messages */
+.messagesContainer {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background-image: radial-gradient(#1e3a5f 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-color: #050a14;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.messageRow {
+    display: flex;
+    width: 100%;
+}
+
+.userRow {
+    justify-content: flex-end;
+}
+
+.botRow {
+    justify-content: flex-start;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.userBubble {
+    background: #005c4b;
+    /* WhatsApp Dark Green */
+    color: #e9edef;
+    border-top-right-radius: 0;
+}
+
+.botBubble {
+    background: #202c33;
+    /* WhatsApp Dark Grey */
+    color: #e9edef;
+    border-top-left-radius: 0;
+}
+
+.timestamp {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: right;
+    margin-top: 4px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+
+.tick {
+    color: #53bdeb;
+    /* Blue ticks */
+    font-size: 0.8rem;
+}
+
+/* Input Area */
+.inputArea {
+    padding: 0.8rem;
+    background: #1e3a5f;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 20px;
+    border: none;
+    background: #2a3942;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input:focus {
+    outline: none;
+}
+
+.sendButton {
+    background: #00f3ff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #050a14;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.sendButton:hover {
+    transform: scale(1.1);
+}
+
+/* Typing Indicator */
+.typingIndicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #b0b0b0;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typing 1s infinite;
+}
+
+.typingIndicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typingIndicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}

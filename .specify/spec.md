@@ -1,0 +1,1 @@
+Write a comprehensive technical textbook structured for Docusaurus, covering five main sections: 1. Hackathon Strategy & Team Formation, 2. AI Idea Validation, 3. The OpenAI Agents SDK RAG Pipeline, 4. Business Modeling with Neon/FastAPI, and 5. Deployment.

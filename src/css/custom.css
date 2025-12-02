@@ -1,0 +1,92 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* Import custom navbar styles */
+@import './navbar.css';
+
+/* Robotic Theme Variables */
+:root {
+  --ifm-color-primary: #00f3ff;
+  /* Neon Cyan */
+  --ifm-color-primary-dark: #00dbdb;
+  --ifm-color-primary-darker: #00caca;
+  --ifm-color-primary-darkest: #009696;
+  --ifm-color-primary-light: #26f6ff;
+  --ifm-color-primary-lighter: #4df8ff;
+  --ifm-color-primary-lightest: #80fbff;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Custom Robotic Colors */
+  --robotic-bg: #050a14;
+  /* Deep Space */
+  --robotic-card-bg: #0a192f;
+  --robotic-accent: #ff00ff;
+  /* Neon Magenta */
+  --robotic-text: #e6f1ff;
+}
+
+/* Force Dark Mode Look even in Light Mode (or just prefer dark) */
+[data-theme='light'] {
+  --ifm-color-primary: #00f3ff;
+  --ifm-background-color: #f0f4f8;
+  /* Slightly techy light gray if forced */
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #00f3ff;
+  --ifm-background-color: var(--robotic-bg);
+  --ifm-background-surface-color: var(--robotic-card-bg);
+  --ifm-text-color: var(--robotic-text);
+}
+
+/* Global Robotic Styles */
+body {
+  font-family: 'Orbitron', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Techy font if available, else standard */
+}
+
+.hero {
+  background: radial-gradient(circle at center, #112240 0%, #050a14 100%);
+  border-bottom: 1px solid var(--ifm-color-primary);
+}
+
+.button--primary {
+  background-color: transparent;
+  border: 1px solid var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-primary);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+}
+
+/* Animations for auto-progress notifications */
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
